@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>ELIXIR | Fuel Your Focus</title>
+  
+  <!-- Preconnect to critical third-party origins for faster loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://lh3.googleusercontent.com">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Optimized Font Loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary-fixed": "#bcedd7", "outline-variant": "#c0c8c3", "secondary": "#735c00",
+            "tertiary-fixed": "#e5e2e1", "on-surface-variant": "#414944", "surface-variant": "#e2e2e4",
+            "secondary-fixed-dim": "#e9c349", "on-error": "#ffffff", "on-tertiary": "#ffffff",
+            "secondary-container": "#fed65b", "on-primary-fixed-variant": "#214f3f", "on-secondary-fixed": "#241a00",
+            "tertiary": "#202020", "surface-container-highest": "#e2e2e4", "tertiary-fixed-dim": "#c8c6c5",
+            "on-tertiary-fixed-variant": "#474746", "surface-container": "#eeeef0", "on-secondary-container": "#745c00",
+            "secondary-fixed": "#ffe088", "primary-container": "#0b3d2e", "inverse-surface": "#2f3132",
+            "surface-container-lowest": "#ffffff", "surface": "#f9f9fb", "surface-tint": "#396756",
+            "on-background": "#1a1c1d", "primary": "#00261b", "on-tertiary-fixed": "#1c1b1b",
+            "surface-bright": "#f9f9fb", "primary-fixed-dim": "#a0d1bc", "on-error-container": "#93000a",
+            "on-primary-container": "#79a894", "on-tertiary-container": "#9f9e9d", "background": "#f9f9fb",
+            "error-container": "#ffdad6", "error": "#ba1a1a", "on-secondary": "#ffffff",
+            "inverse-primary": "#a0d1bc", "on-secondary-fixed-variant": "#574500", "outline": "#717974",
+            "surface-container-low": "#f3f3f5", "tertiary-container": "#363535", "surface-dim": "#d9dadc",
+            "on-primary": "#ffffff", "surface-container-high": "#e8e8ea", "inverse-on-surface": "#f0f0f2",
+            "on-surface": "#1a1c1d", "on-primary-fixed": "#002116"
+          },
+          fontFamily: { "headline": ["Noto Serif"], "body": ["Manrope"], "label": ["Manrope"] },
+          borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; display: inline-block; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .perspective-lg { perspective: 1000px; }
+    /* carousel animations */
+    .testimonial-slide {
+      transition: opacity 0.5s ease-in-out, transform 0.4s ease;
+    }
+    .testimonial-slide.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .testimonial-slide.inactive-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      pointer-events: none;
+      position: absolute;
+    }
+    .testimonial-slide.inactive-right {
+      opacity: 0;
+      transform: translateX(30px);
+      pointer-events: none;
+      position: absolute;
+    }
+    .carousel-container {
+      min-height: 480px;
+    }
+    @media (max-width: 768px) {
+      .carousel-container { min-height: 560px; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+  <!-- Top Navigation -->
+  <nav class="fixed top-0 w-full z-50 bg-transparent backdrop-blur-md dark:bg-emerald-950/60">
+    <div class="flex justify-between items-center w-full px-8 py-6 max-w-screen-2xl mx-auto">
+      <div class="flex items-center gap-12">
+        <a class="text-2xl font-serif tracking-tighter text-emerald-900 dark:text-emerald-50" href="#">ELIXIR</a>
+        <div class="hidden md:flex gap-8">
+          <a class="text-emerald-900/80 dark:text-emerald-50/80 font-manrope text-[10px] tracking-widest uppercase hover:text-amber-500 transition-colors duration-500 text-amber-500 dark:text-amber-400 font-medium" href="#">Collections</a>
+          <a class="text-emerald-900/80 dark:text-emerald-50/80 font-manrope text-[10px] tracking-widest uppercase hover:text-amber-500 transition-colors duration-500" href="#">Science</a>
+          <a class="text-emerald-900/80 dark:text-emerald-50/80 font-manrope text-[10px] tracking-widest uppercase hover:text-amber-500 transition-colors duration-500" href="#">Rituals</a>
+          <a class="text-emerald-900/80 dark:text-emerald-50/80 font-manrope text-[10px] tracking-widest uppercase hover:text-amber-500 transition-colors duration-500" href="#">About</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-6">
+        <button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-xl font-label text-[10px] tracking-widest uppercase hover:scale-95 transition-all duration-300 ease-in-out">Shop Now</button>
+        <span class="material-symbols-outlined text-emerald-900 cursor-pointer" aria-label="shopping bag">shopping_bag</span>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-surface via-surface to-surface-container-low pt-24">
+      <div class="absolute inset-0 opacity-20 pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-fixed blur-[120px] rounded-full"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary-fixed-dim blur-[120px] rounded-full"></div>
+      </div>
+      <div class="container mx-auto px-6 text-center z-10">
+        <div class="mb-12 inline-block"><span class="font-label text-[10px] tracking-[0.3em] uppercase text-secondary">The Future of Essentials.</span></div>
+        <h1 class="font-headline text-6xl md:text-[6.5rem] leading-[1.1] text-primary tracking-tighter mb-8 max-w-5xl mx-auto">Fuel Your <span class="italic font-normal">Focus</span></h1>
+        <p class="font-body text-on-surface-variant text-lg md:text-xl max-w-2xl mx-auto mb-12 opacity-80">The ultimate wellness supplement for performance and clarity. Crafted for those who demand precision in every waking moment.</p>
+        <div class="relative group inline-block">
+          <button class="bg-primary-container text-on-primary-container px-10 py-5 rounded-xl font-label text-sm tracking-widest uppercase group-hover:bg-secondary transition-all duration-500">Shop Now</button>
+          <div class="absolute -inset-1 bg-secondary/20 blur opacity-0 group-hover:opacity-100 transition duration-500 rounded-xl"></div>
+        </div>
+        <div class="mt-20 relative flex justify-center perspective-lg">
+          <div class="relative w-48 md:w-64 transform rotate-12 transition-transform duration-700 hover:rotate-0">
+            <img alt="Elixir Matte Tube" class="rounded-lg shadow-2xl w-full h-auto" 
+                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3_A5ZHL7hpKNkhKXT4WwJxUtB0FXV0Fv_wSZ2NXL-YOBFR3b15163tzr9S_5QOBsmI6FhU_cvjv8wo1MAJy-eUx-DfyQGGNIdx6L-9gg2MOPOntBl6WV2ZVK7xYEm2HrnciHaeUstfKlaxZbtpHBUCELyuwmTcWdv-JLAZ_bGnZyNVP__Z0YnzJwBDYNLMSppfboMcBfbf5No9lOrtetXZ0h1TWABqzI2AeiAMk-_s55ICLAWOxWkiBQS0szmncKCnFV7zKbANLHH"
+                 loading="eager" fetchpriority="high" width="300" height="400">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flavor Selection -->
+    <section class="py-32 bg-surface overflow-hidden">
+      <div class="px-8 mb-20 text-center">
+        <h2 class="font-headline text-4xl text-primary mb-4">Choose Your Essence</h2>
+        <div class="w-12 h-[1px] bg-secondary mx-auto"></div>
+      </div>
+      <div class="flex gap-12 px-8 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-12">
+        <div class="min-w-[280px] snap-center group cursor-pointer"><div class="bg-emerald-900 aspect-[3/4] rounded-2xl p-8 flex flex-col justify-end transition-transform duration-500 group-hover:-translate-y-4"><div class="h-64 w-full relative mb-8 flex items-center justify-center"><img class="object-contain h-full w-full drop-shadow-2xl" loading="lazy" width="220" height="280" alt="Matcha Energy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6YcAdFPUdLGHeEhnEyl8jOCRVAOWZ7W018NRe-rNd9tYPrWpfMMlETU4Uzh0q4oGwoL3RJmMzurLW7ps6PXkl8rdN_HwRZ6LfmedGOIbPGJpLa_jU9OwpQoI-GVNkTlzqLouCt1uq04MgwnxaWrApr0bVdn_8t0zn81mb8BjgNFJxBxQFdVHrk0dSB1ZpJYHAo5OEUKUM3tkpoa4NIqoLNyRW_COrQz1TfZytPMHwu99VH8Z-MrXhPUlvXnVc3DWs6XYHDDBOxLcv"></div><h3 class="font-headline text-white text-xl">Matcha Energy</h3><p class="font-label text-white/60 text-[10px] tracking-widest uppercase mt-2">Sustained Clarity</p></div></div>
+        <div class="min-w-[280px] snap-center group cursor-pointer"><div class="bg-[#4a0e0e] aspect-[3/4] rounded-2xl p-8 flex flex-col justify-end transition-transform duration-500 group-hover:-translate-y-4"><div class="h-64 w-full relative mb-8 flex items-center justify-center"><img class="object-contain h-full w-full drop-shadow-2xl" loading="lazy" width="220" height="280" alt="Berry Boost" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYYYYD7rfQNeYYgv4RJMxi25nOnT0CUTaa3K3RbAzfv568ysc_Jqz6jGZmVOeiLq_IVJhkbDEjNC-AlkNyA4ptddNQYsWKcDcXyH1q0AGX4Cu_-oU293q9k6_8UqPmMkCo7iR1uYeQ3VsJSfp36KcjVhjic-MuzEIxMnlKVxQhT8R-rfJx5UfiZ7fsuMZfSevlMC0dAA3NIRbcwILY2x3Ld4D99fBDldKO9LR43-jekaE0sADKPjW8eeQWJQRbY-ULK-yP2rfk85MR"></div><h3 class="font-headline text-white text-xl">Berry Boost</h3><p class="font-label text-white/60 text-[10px] tracking-widest uppercase mt-2">Vibrant Vitality</p></div></div>
+        <div class="min-w-[280px] snap-center group cursor-pointer"><div class="bg-[#cc7a00] aspect-[3/4] rounded-2xl p-8 flex flex-col justify-end transition-transform duration-500 group-hover:-translate-y-4"><div class="h-64 w-full relative mb-8 flex items-center justify-center"><img class="object-contain h-full w-full drop-shadow-2xl" loading="lazy" width="220" height="280" alt="Citrus Charge" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC49xy50RKezgoTAnnAUT3kszPSAm8By42mjHgwo_KonnNZnaSx76GTwp99_0LUl2H5JakT0CcoyOPgA36752uYBsgrCyOsARh8DGSoWDar3XmXrFVTKjnw3IrmIuFnH18CF1lwmJDO9NXGgpLY-hQZcB4Jd2PMN_2mfzto8RgjC4aCASoMitkgR4cA34U9YHrk8wTEI_6n4e2b6CsEaLVc9AuIK_JjQ1xOCouaX9BmQqeQ5Cy00cAf0Aw-8CDMLeYwE8WQpeXXcDL"></div><h3 class="font-headline text-white text-xl">Citrus Charge</h3><p class="font-label text-white/60 text-[10px] tracking-widest uppercase mt-2">Immediate Zest</p></div></div>
+        <div class="min-w-[280px] snap-center group cursor-pointer"><div class="bg-[#1c1c1c] aspect-[3/4] rounded-2xl p-8 flex flex-col justify-end transition-transform duration-500 group-hover:-translate-y-4"><div class="h-64 w-full relative mb-8 flex items-center justify-center"><img class="object-contain h-full w-full drop-shadow-2xl" loading="lazy" width="220" height="280" alt="Midnight Cocoa" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpJtKyhOTauHf5Ek7Llvl5XgRwq23GQHxLLDYLH3Bartn_AV_Kk9hqxpcU1-IepmHXuV8fJvM9mJAn7TOWTrCh0DcWSXlByG-bamrP-Pq8WRF7_mLox1QPdZCadNqiEuuD6t064grLc-LfFdMci7oMz4GwxfwYodtd95tankx9hagU6wMV25eOvllGxFIc70zpX9_yfUYwxAbbYMBKrJ-08WAvODXwP8wXmZGzviC6BojDA2sMa_OkXACTIlJBwKcX7KsaiOIRKKWk"></div><h3 class="font-headline text-white text-xl">Midnight Cocoa</h3><p class="font-label text-white/60 text-[10px] tracking-widest uppercase mt-2">Deep Restoration</p></div></div>
+        <div class="min-w-[280px] snap-center group cursor-pointer"><div class="bg-[#e5d9c5] aspect-[3/4] rounded-2xl p-8 flex flex-col justify-end transition-transform duration-500 group-hover:-translate-y-4"><div class="h-64 w-full relative mb-8 flex items-center justify-center"><img class="object-contain h-full w-full drop-shadow-2xl" loading="lazy" width="220" height="280" alt="Vanilla Glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw_FaupHUi8RL8xVnNv1LrCCv94lUurBzLIzxYfqi6eZWPokO7ZaEQ5O8eT2mFIHlD_mwKgoToNJGkKZCoCrGR5odk8td2w-JxkLR9cgy2-PFWhiLzTnPZT04ZbRVqzmDoVtVTIOAGQEc9MrBWa8lE6BCZoP52SRNQT1qfYVmJaIeZ0Eb3cLXnha46mhoLhPopbK28o15GxtmgVlIaDx5xyiLuUPWqFKsu55JD4cQiVgHN73hRn9MQttjEuPOwObMQbvZSh4YT5CIt"></div><h3 class="font-headline text-primary text-xl">Vanilla Glow</h3><p class="font-label text-primary/60 text-[10px] tracking-widest uppercase mt-2">Radiant Balance</p></div></div>
+      </div>
+    </section>
+
+    <!-- Center Spotlight -->
+    <section class="py-40 bg-primary-container relative overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary-fixed/20 via-transparent to-transparent"></div>
+      <div class="container mx-auto px-6 flex flex-col items-center relative z-10">
+        <div class="max-w-3xl text-center mb-16"><h2 class="font-headline text-5xl md:text-7xl text-on-primary-container mb-6">The Emerald Standard</h2><p class="text-on-primary-container/80 text-lg">A masterclass in bio-available nutrition, housed in an object of pure desire.</p></div>
+        <div class="relative w-full max-w-lg aspect-square"><div class="absolute inset-0 bg-secondary/10 blur-[100px] rounded-full animate-pulse"></div><img class="relative z-10 w-full h-full object-contain drop-shadow-[0_35px_35px_rgba(0,0,0,0.5)]" loading="lazy" width="500" height="500" alt="Emerald standard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPGDxtyRacn758RLC7Jin1YFtfngbfdvYDvR6--FG4wBa219pr7ugELBDDG6qrs4qF-ZchyOVcQJB5PQ5r91fwp0vlz_thApZ2zTIqvPoulOAMVbR1xG6M1NsiMzclOMnDn5e3bZu8XVDZE32G-islUuNsUZMeApe5lRz0HT1linp-xHBrln4dIBu8SgyURTSRevbZgDcACEWB6D9c2-VdKAA3SI001t0XbC7-aQMHvqTLepXRnREi6C_jzq5p_HR1hkZkwWGwH3HM"></div>
+      </div>
+    </section>
+
+    <!-- Features Bento Grid -->
+    <section class="py-32 bg-surface"><div class="container mx-auto px-6"><div class="grid grid-cols-1 md:grid-cols-3 gap-8"><div class="p-12 bg-surface-container-low rounded-[2rem] flex flex-col justify-between group hover:bg-primary-container hover:text-on-primary-container transition-all duration-700"><div><span class="material-symbols-outlined text-4xl text-secondary mb-6">energy_savings_leaf</span><h3 class="font-headline text-2xl mb-4">Natural Energy</h3><p class="opacity-70">Sourced from volcanic soil and highland farms to provide clean, jitter-free focus.</p></div><div class="mt-8 opacity-0 group-hover:opacity-100 transition-opacity"><span class="material-symbols-outlined">arrow_forward</span></div></div><div class="p-12 bg-surface-container-low rounded-[2rem] flex flex-col justify-between group hover:bg-primary-container hover:text-on-primary-container transition-all duration-700 md:translate-y-12"><div><span class="material-symbols-outlined text-4xl text-secondary mb-6">science</span><h3 class="font-headline text-2xl mb-4">Science-Backed</h3><p class="opacity-70">Formulated with neuroscientists to optimize cognitive performance and metabolic health.</p></div><div class="mt-8 opacity-0 group-hover:opacity-100 transition-opacity"><span class="material-symbols-outlined">arrow_forward</span></div></div><div class="p-12 bg-surface-container-low rounded-[2rem] flex flex-col justify-between group hover:bg-primary-container hover:text-on-primary-container transition-all duration-700"><div><span class="material-symbols-outlined text-4xl text-secondary mb-6">eco</span><h3 class="font-headline text-2xl mb-4">Clean Ingredients</h3><p class="opacity-70">Zero synthetics. Zero fillers. Only pure, high-potency extracts from the source.</p></div><div class="mt-8 opacity-0 group-hover:opacity-100 transition-opacity"><span class="material-symbols-outlined">arrow_forward</span></div></div></div></div></section>
+
+    <!-- Split Layout Showcase -->
+    <section class="py-32 bg-stone-50 overflow-hidden"><div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-20"><div class="flex-1 space-y-8"><span class="font-label text-[10px] tracking-[0.3em] uppercase text-secondary">The Craftsmanship</span><h2 class="font-headline text-5xl md:text-6xl text-primary leading-tight">Meticulously Crafted for the <span class="italic">Modern Mind</span>.</h2><ul class="space-y-6"><li class="flex items-center gap-4 group"><div class="w-1 h-1 bg-secondary rounded-full group-hover:w-8 transition-all duration-500"></div><span class="font-label text-[12px] tracking-widest uppercase">Gilded Cap Finish</span></li><li class="flex items-center gap-4 group"><div class="w-1 h-1 bg-secondary rounded-full group-hover:w-8 transition-all duration-500"></div><span class="font-label text-[12px] tracking-widest uppercase">Matte Tactile Grip</span></li><li class="flex items-center gap-4 group"><div class="w-1 h-1 bg-secondary rounded-full group-hover:w-8 transition-all duration-500"></div><span class="font-label text-[12px] tracking-widest uppercase">Eco-Conscious Aluminum</span></li></ul></div><div class="flex-1 relative h-[600px] w-full"><div class="absolute inset-0 bg-primary-fixed/30 rounded-[3rem] -rotate-3"></div><div class="relative h-full w-full flex items-center justify-center p-12"><img class="h-full object-contain hover:scale-110 transition-transform duration-1000" loading="lazy" width="450" height="550" alt="Luxury tube" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxUB9LXeisx8mOKSb7nl0tWvF7ZGccoMmY6U1v49u8OxAIZulcVOx69ZCS_N2syNEQ93qjcPKz5-wHm5O-xOVJ-GreQLNPeOBJ59bgaLWQxvC1evc-atyknDJNL38BXfa5rZHXQPrMRSEV8pz-lTSDhXKi_V-t_8iurjQJRDFCEEyMc6VFcSBdSfCfwHIwC7FAqcTSnr5p-jTTPr78DPc7l2SFL6NJfM_R6GkXmrc9R0ymvzkJRwByrV5IEiPpoT7JPvNJweOP_YaE"></div></div></div></section>
+
+    <!-- Lifestyle Section -->
+    <section class="py-32"><div class="grid grid-cols-1 md:grid-cols-2 gap-4 h-[800px] px-4"><div class="relative overflow-hidden group h-full rounded-2xl"><img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2000ms]" loading="lazy" alt="Yoga ritual" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWNZ-HYRvxDA_-TnjkSBztsdtH0XblIjsg3TRW-JewXMbiY8yxTtdjOrcNCSlOeXsrg2hY6Z9nQMpzedf-Jz7Pyd9TK3UVmK6zmNkD6cGW2gYYDQVhd6pMBb9Gkbg2yuRCWjBneYSXSKFPcQYXOUQir3tqvxHSEd2hlK6p6nn2Pkxir21Dpo2zi_l8mpA2h2s0sXYhxYSZvuVCfla3aEGHFM-w40BEx9SyDoTOVv1slRN7_p9CKktbKwTMv18rpIY02I46AT0jpHfD"><div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div><div class="absolute bottom-12 left-12 text-white"><p class="font-label text-[10px] tracking-[0.3em] uppercase mb-2">Morning Ritual</p><h3 class="font-headline text-3xl italic">Awaken with intent.</h3></div></div><div class="grid grid-rows-2 gap-4 h-full"><div class="relative overflow-hidden group rounded-2xl"><img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2000ms]" loading="lazy" alt="Workspace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfUBd2axFIPc4AkTdwbMkl-CAolAa8H3KX9Co9jkX7yIwmMNL80FzWLFxQxy-SrCKYBO9-zf211EFJU4iCQf6gl03dEY7f8vMmACSyVLzPLIurZB2UkDIOOda7BgudXamPwxeavUyyL8-Ao5pcG-JUmJ5fkzhLucbfZ5G20bxTWtjDhZFcT7GUjePWBGaDi6wnN8UOoUNiRrigK5fgv8390ss1AYVl5qMii6kE4HMLOETpQ1c9nEAtX_9zgCKndusFgZg4f-GbPRgx"><div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div><div class="absolute bottom-12 left-12 text-white"><p class="font-label text-[10px] tracking-[0.3em] uppercase mb-2">Focus Mode</p><h3 class="font-headline text-3xl italic">Peak performance.</h3></div></div><div class="relative overflow-hidden group rounded-2xl"><img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2000ms]" loading="lazy" alt="Nightcap" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpH2y1EYVbqGoxxBaqGSmruj3pR-tAzuwfbHhq_FaqIBqEUiOnUWFYn7Beiy0vBVDwgdcBusWMdOE1W5LhPYck267IWa9yLWNrUgI3RbmQKyu3NLLALrW74Mn9uP7-07PxtqOLPkfN46_SV4q10ZXuWb1W3di7zeC5bDAscIcjwH3kLC8m4SVaICisesjFBLwyaf62MVU5aILjWoaS1n9IbUMHUpvRiFARv7FrdLGi1bSkve_JMwETQJn7__8Eh9aiLrrU17CucIWU"><div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div><div class="absolute bottom-12 left-12 text-white"><p class="font-label text-[10px] tracking-[0.3em] uppercase mb-2">The Nightcap</p><h3 class="font-headline text-3xl italic">Restore the self.</h3></div></div></div></div></section>
+
+    <!-- TESTIMONIAL CAROUSEL - enhanced with 4 total testimonials -->
+    <section class="py-40 bg-surface-container-low overflow-hidden">
+      <div class="container mx-auto px-6">
+        <div class="max-w-4xl mx-auto">
+          <div class="mb-12 text-center">
+            <span class="font-label text-[10px] tracking-[0.3em] uppercase text-secondary">The Inner Circle</span>
+          </div>
+          <div class="relative carousel-container">
+            <!-- Quote icon background -->
+            <span class="material-symbols-outlined absolute -top-12 -left-12 text-9xl text-primary/5 select-none z-0">format_quote</span>
+            
+            <!-- Carousel Slides Container -->
+            <div class="relative overflow-hidden min-h-[420px] md:min-h-[480px]">
+              <!-- Slide 1 - Original -->
+              <div class="testimonial-slide active absolute inset-0 transition-all duration-500 ease-out" data-index="0">
+                <div class="text-center px-4">
+                  <p class="font-headline text-3xl md:text-5xl text-primary mb-8 leading-relaxed">"The most sophisticated addition to my morning ritual in a decade. Elixir isn't just a supplement; it's a statement of clarity."</p>
+                  <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-full overflow-hidden mb-4"><img class="w-full h-full object-cover" loading="lazy" width="64" height="64" alt="Julian Vane" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj8oTbypGVm-V1QS5UZisP32Lby4GmWQDpQpVSg_-knZ2duzOiZuzcXrUmeQDHpPECZNRthaDWqr0iCKpRtNiAtAQOY0ooIMuDaYwUa08wOG85tfRgRgsL0UW1300TDGtOPr_pZ7IdRtpDaBTVe0nkYwnzP3jBY7ja5qoScOjC8Q9LKwBEgTKgkJ_fpybD4kLgcleZfQyLHcF2YZHGMoKTevCcs9VIMA8ZTMUOSPmTM7HvJXFlL2g4iT6gXGUe1ND7nvfzH5EBp0vd"></div>
+                    <p class="font-label text-[12px] tracking-[0.2em] uppercase font-bold">Julian Vane</p>
+                    <p class="font-label text-[10px] tracking-widest uppercase opacity-60">Architect &amp; Visionary</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 2 - New Testimonial (Wellness Expert) -->
+              <div class="testimonial-slide inactive-right absolute inset-0 transition-all duration-500 ease-out opacity-0 translate-x-8" data-index="1">
+                <div class="text-center px-4">
+                  <p class="font-headline text-3xl md:text-5xl text-primary mb-8 leading-relaxed">"I've tried countless adaptogens, but Elixir delivers unmatched consistency. My focus is sharper, my energy stable — it's become non-negotiable."</p>
+                  <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-full overflow-hidden mb-4 bg-secondary-fixed flex items-center justify-center"><span class="text-2xl font-bold text-primary">DW</span></div>
+                    <p class="font-label text-[12px] tracking-[0.2em] uppercase font-bold">Dr. Maya Chen</p>
+                    <p class="font-label text-[10px] tracking-widest uppercase opacity-60">Neuroscience Researcher</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 3 - New Testimonial (Creative Director) -->
+              <div class="testimonial-slide inactive-right absolute inset-0 transition-all duration-500 ease-out opacity-0 translate-x-8" data-index="2">
+                <div class="text-center px-4">
+                  <p class="font-headline text-3xl md:text-5xl text-primary mb-8 leading-relaxed">"Elixir bridges the gap between high-performance nutrition and luxury. The packaging alone elevates my desk, but the results keep me coming back."</p>
+                  <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-full overflow-hidden mb-4 bg-primary-fixed flex items-center justify-center"><span class="text-2xl font-bold text-primary-container">SL</span></div>
+                    <p class="font-label text-[12px] tracking-[0.2em] uppercase font-bold">Sofia Laurent</p>
+                    <p class="font-label text-[10px] tracking-widest uppercase opacity-60">Creative Director, Atelier</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 4 - New Testimonial (Athlete) -->
+              <div class="testimonial-slide inactive-right absolute inset-0 transition-all duration-500 ease-out opacity-0 translate-x-8" data-index="3">
+                <div class="text-center px-4">
+                  <p class="font-headline text-3xl md:text-5xl text-primary mb-8 leading-relaxed">"Clean, jitter-free energy that actually lasts through double sessions. This is the only supplement that respects both my body and my aesthetic."</p>
+                  <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-full overflow-hidden mb-4 bg-stone-200 flex items-center justify-center"><span class="text-2xl font-bold text-stone-700">JR</span></div>
+                    <p class="font-label text-[12px] tracking-[0.2em] uppercase font-bold">James Rodriguez</p>
+                    <p class="font-label text-[10px] tracking-widest uppercase opacity-60">Pro Endurance Athlete</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <div class="flex justify-center gap-4 mt-12">
+              <button id="prevTestimonial" class="w-12 h-12 rounded-full bg-surface border border-outline-variant hover:bg-secondary-fixed transition-all duration-300 flex items-center justify-center group">
+                <span class="material-symbols-outlined text-secondary group-hover:scale-110 transition">chevron_left</span>
+              </button>
+              <div class="flex gap-3 items-center">
+                <span class="w-2 h-2 rounded-full bg-secondary/40 cursor-pointer testimonial-dot" data-dot="0"></span>
+                <span class="w-2 h-2 rounded-full bg-secondary/40 cursor-pointer testimonial-dot" data-dot="1"></span>
+                <span class="w-2 h-2 rounded-full bg-secondary/40 cursor-pointer testimonial-dot" data-dot="2"></span>
+                <span class="w-2 h-2 rounded-full bg-secondary/40 cursor-pointer testimonial-dot" data-dot="3"></span>
+              </div>
+              <button id="nextTestimonial" class="w-12 h-12 rounded-full bg-surface border border-outline-variant hover:bg-secondary-fixed transition-all duration-300 flex items-center justify-center group">
+                <span class="material-symbols-outlined text-secondary group-hover:scale-110 transition">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-40 bg-surface text-center">
+      <div class="container mx-auto px-6 max-w-4xl">
+        <h2 class="font-headline text-5xl md:text-8xl text-primary mb-12">Experience the Essence.</h2>
+        <div class="flex flex-col md:flex-row gap-6 justify-center">
+          <button class="bg-primary-container text-on-primary-container px-12 py-6 rounded-xl font-label text-sm tracking-widest uppercase hover:bg-secondary transition-all duration-500">Shop Collection</button>
+          <button class="bg-transparent border border-outline-variant text-primary px-12 py-6 rounded-xl font-label text-sm tracking-widest uppercase hover:bg-surface-container-high transition-all duration-500">View Science</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-emerald-900/5 bg-stone-50 dark:bg-emerald-950">
+    <div class="flex flex-col md:flex-row justify-between items-center w-full px-12 py-12 space-y-8 md:space-y-0 bg-stone-100 dark:bg-emerald-900/20">
+      <div><a class="text-xl font-serif text-emerald-900 dark:text-emerald-50" href="#">ELIXIR</a><p class="font-manrope text-[10px] tracking-[0.2em] uppercase text-emerald-800 dark:text-emerald-200 mt-2">© 2026 ELIXIR ATELIER. ALL RIGHTS RESERVED.</p></div>
+      <div class="flex gap-10"><a class="font-manrope text-[10px] tracking-[0.2em] uppercase text-emerald-800 dark:text-emerald-200 hover:text-amber-600 transition-all opacity-80 hover:opacity-100" href="#">Privacy</a><a class="font-manrope text-[10px] tracking-[0.2em] uppercase text-emerald-800 dark:text-emerald-200 hover:text-amber-600 transition-all opacity-80 hover:opacity-100" href="#">Terms</a><a class="font-manrope text-[10px] tracking-[0.2em] uppercase text-emerald-800 dark:text-emerald-200 hover:text-amber-600 transition-all opacity-80 hover:opacity-100" href="#">Shipping</a><a class="font-manrope text-[10px] tracking-[0.2em] uppercase text-emerald-800 dark:text-emerald-200 hover:text-amber-600 transition-all opacity-80 hover:opacity-100" href="#">Contact</a></div>
+      <div class="flex gap-4"><span class="material-symbols-outlined text-primary">language</span><span class="font-manrope text-[10px] tracking-[0.2em] uppercase">English</span></div>
+    </div>
+  </footer>
+
+  <!-- Carousel JavaScript -->
+  <script>
+    (function() {
+      // Optimize lazy loading
+      const allImages = document.querySelectorAll('img');
+      allImages.forEach(img => { if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy'); img.setAttribute('decoding', 'async'); });
+      
+      // Testimonial Carousel Logic
+      let currentIndex = 0;
+      const slides = document.querySelectorAll('.testimonial-slide');
+      const totalSlides = slides.length;
+      const prevBtn = document.getElementById('prevTestimonial');
+      const nextBtn = document.getElementById('nextTestimonial');
+      const dots = document.querySelectorAll('.testimonial-dot');
+      
+      function updateCarousel(newIndex) {
+        if (newIndex < 0) newIndex = totalSlides - 1;
+        if (newIndex >= totalSlides) newIndex = 0;
+        
+        // Animate out current, animate in new
+        slides.forEach((slide, idx) => {
+          slide.classList.remove('active', 'inactive-left', 'inactive-right');
+          slide.style.opacity = '0';
+          slide.style.transform = '';
+          if (idx === newIndex) {
+            slide.classList.add('active');
+            slide.style.opacity = '1';
+            slide.style.transform = 'translateX(0)';
+          } else if (idx < newIndex) {
+            slide.classList.add('inactive-left');
+            slide.style.opacity = '0';
+            slide.style.transform = 'translateX(-30px)';
+          } else {
+            slide.classList.add('inactive-right');
+            slide.style.opacity = '0';
+            slide.style.transform = 'translateX(30px)';
+          }
+        });
+        
+        // Update dot styles
+        dots.forEach((dot, idx) => {
+          if (idx === newIndex) {
+            dot.classList.add('bg-secondary');
+            dot.classList.remove('bg-secondary/40');
+          } else {
+            dot.classList.remove('bg-secondary');
+            dot.classList.add('bg-secondary/40');
+          }
+        });
+        
+        currentIndex = newIndex;
+      }
+      
+      function nextSlide() { updateCarousel(currentIndex + 1); }
+      function prevSlide() { updateCarousel(currentIndex - 1); }
+      
+      if (prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+      }
+      
+      // Dot navigation
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => updateCarousel(idx));
+      });
+      
+      // Auto-rotate carousel every 6 seconds for engagement
+      let autoInterval = setInterval(nextSlide, 6000);
+      
+      // Pause auto-rotation on hover over carousel area
+      const carouselContainer = document.querySelector('.carousel-container');
+      if (carouselContainer) {
+        carouselContainer.addEventListener('mouseenter', () => clearInterval(autoInterval));
+        carouselContainer.addEventListener('mouseleave', () => { autoInterval = setInterval(nextSlide, 6000); });
+      }
+      
+      // Initialize first slide properly
+      updateCarousel(0);
+      console.log("ELIXIR — testimonial carousel active with 4 entries");
+    })();
+  </script>
+</body>
+</html>
